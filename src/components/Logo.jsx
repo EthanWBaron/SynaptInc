@@ -2,48 +2,72 @@ import React, {useLayoutEffect, useRef} from 'react';
 import {useFrame, useThree} from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import {gsap} from 'gsap';
+import {ScrollTrigger} from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Logo = React.forwardRef(({ onClick, isFlipped, ...props }, ref) => {
     const meshRef = useRef();
     const groupRef = useRef();
 
     const {scene, camera} = useThree();
-    const tl = gsap.timeline();
-    useLayoutEffect(() => {
-        tl.to(camera.position,{
-            x:6, y:-1.5, z:4,
 
-            scrollTrigger:{
-                trigger:'.second-section',
-                start: 'top bottom',
-                end: 'top top',
+    useLayoutEffect(() => {
+        // Clear any existing ScrollTriggers
+        ScrollTrigger.getAll().forEach(trigger => {
+            if (trigger.trigger && trigger.trigger.closest('.scroll-section-outer')) {
+                trigger.kill();
+            }
+        });
+
+        const tl = gsap.timeline();
+
+        tl.to(camera.position, {
+            x: 7,
+            y: -2.5,
+            z: 4,
+            scrollTrigger: {
+                trigger: 'body', // Trigger earlier
+                start: 'top top',
+                end: '40% top', // End before horizontal scroll starts
                 scrub: true,
                 immediateRender: false,
+                markers:true
             }
         })
-            .to(scene.rotation,{
-                x:0, y:1.3, z:0,
-
-                scrollTrigger:{
-                    trigger:'.second-section',
-                    start: 'top bottom',
-                    end: 'top top',
+            .to(scene.rotation, {
+                x: 0,
+                y: 1.3,
+                z: 0,
+                scrollTrigger: {
+                    trigger: 'body', // Trigger earlier
+                    start: 'top top',
+                    end: '40% top', // End before horizontal scroll starts
                     scrub: true,
                     immediateRender: false,
                 }
             })
             .to(scene.scale, {
-                scale:20,
-
-                scrollTrigger:{
-                    trigger:'.second-section',
-                    start: 'top bottom',
-                    end: 'top top',
+                scaleX:0,
+                scaleY:0,
+                scaleZ:0,
+                scrollTrigger: {
+                    trigger: 'body', // Trigger earlier
+                    start: '50% top',
+                    end: '50% top', // End before horizontal scroll starts
                     scrub: true,
                     immediateRender: false,
                 }
             });
-    });
+
+        return () => {
+            ScrollTrigger.getAll().forEach(trigger => {
+                if (trigger.trigger && trigger.trigger.closest('.hero-section')) {
+                    trigger.kill();
+                }
+            });
+        };
+    }, [scene, camera]);
 
     // Floating animation
     useFrame((state) => {

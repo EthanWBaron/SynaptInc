@@ -2,6 +2,7 @@ import React from 'react'
 import LogoContainer from "./components/LogoContainer.jsx";
 import Hero from "./components/Hero.jsx";
 import WhatWeDo from "./components/WhatWeDo.jsx";
+import HorizontalScrollSection from "./components/HorizontalScrollSection.jsx";
 
 const App = () => {
     return (
@@ -10,7 +11,7 @@ const App = () => {
                 <LogoContainer />
             </div>
             <Hero/>
-            <WhatWeDo/>
+            <HorizontalScrollSection/>
         </div>
     )
 }

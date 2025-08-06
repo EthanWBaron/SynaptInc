@@ -19,7 +19,7 @@ const LogoContainer = () => {
             <Logo
                 scale={15}
                 rotation={[1.5, 0, 0.5]}
-                position={[0.5, -1, 0]}
+                position={[1, -1, 0]}
             />
         </Canvas>
     )

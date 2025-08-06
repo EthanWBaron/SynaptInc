@@ -1,13 +1,15 @@
-import React from 'react'
+import React, {useEffect, useRef} from 'react'
 import SynapseNetwork from "./SynapseNetwork.jsx";
 import {Canvas} from "@react-three/fiber";
 
+
 const Hero = () => {
+
     return (
-        <section className="h-screen">
+        <section className="hero-section h-screen">
             {/* Background Canvas */}
 
-            <div className="relative z-10 flex items-center justify-start h-full px-8">
+            <div className=" relative z-10 flex items-center justify-start h-full px-8">
                 <div className="max-w-2xl">
                     <h1 className="text-6xl lg:text-8xl font-bold mb-6 tracking-tight">
                         Synapt
